@@ -65,7 +65,7 @@ export const DESTINATIONS = {
   },
   heyhab: {
     key: 'heyhab',
-    label: findProject('heyhab')?.title || 'HeyHab.ai',
+    label: findProject('heyhab')?.title || 'HeyHab',
     href: '/projects/heyhab',
   },
   'parcel-engine': {
@@ -210,12 +210,12 @@ const RULES = [
     return null;
   },
 
-  // ── HeyHab.ai: asking for the project itself opens it; a real question goes to ASK.EXE (see matchQuery) ──
+  // ── HeyHab: asking for the project itself opens it; a real question goes to ASK.EXE (see matchQuery) ──
   (q) => {
     if (/^(open |show( me)? |go to |see )?(the )?hey ?hab(\.ai)?( case study| project)?$/.test(q)) {
       return {
         kind: 'single',
-        lines: ['HeyHab.ai is an early prototype for the work around customer support: organizing it, preparing it, and following it through.', 'Status: tested on synthetic data. Not available to customers.'],
+        lines: ['HeyHab is an AI-native business assistant for small businesses: replies prepared only from answers the owner approved, and exceptions brought back with the reason.', 'Status: invitation-only early access. Every reply is approved by a person before it is sent.'],
         results: [{ ...DESTINATIONS.heyhab, cta: 'OPEN HEYHAB →' }],
       };
     }

@@ -2120,7 +2120,7 @@
   .pf-compare { grid-template-columns: 1fr; }
 }
 
-/* HeyHab.ai case study */
+/* HeyHab case study */
 .hh-shot { margin: 28px 0; }
 .hh-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-strong); border-radius: var(--r-2); }
 .hh-shot figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink-2, inherit); opacity: 0.85; }
@@ -2184,3 +2184,18 @@
 .prc-pipeline li { border: 1px solid var(--rule-strong); border-radius: var(--r-2); padding: 12px; font-size: 13.5px; line-height: 1.5; }
 .prc-pipeline b { display: block; font: 700 11px "JetBrains Mono", monospace; letter-spacing: 0.08em; color: #9fc08a; margin-bottom: 4px; }
 @media (max-width: 760px) { .prc-safeguards, .prc-pipeline { grid-template-columns: minmax(0, 1fr); } }
+
+/* HeyHab case study (2026-12-12) */
+.hh-stages--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hh-shot--phone { max-width: 360px; justify-self: center; }
+.hh-grid--text h3 { margin-top: 0; }
+.hh-arch { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 8px; counter-reset: none; }
+.hh-arch li { display: grid; grid-template-columns: 40px 200px minmax(0, 1fr); gap: 12px; align-items: baseline; border: 1px solid var(--rule-strong); border-radius: var(--r-2); padding: 12px 14px; font-size: 14px; line-height: 1.5; position: relative; }
+.hh-arch li + li::before { content: ''; position: absolute; left: 33px; top: -9px; height: 8px; border-left: 1px solid var(--rule-strong); }
+.hh-arch-n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; opacity: 0.6; }
+.hh-arch b { letter-spacing: 0.02em; }
+@media (max-width: 720px) {
+  .hh-stages--3 { grid-template-columns: minmax(0, 1fr); }
+  .hh-arch li { grid-template-columns: 32px minmax(0, 1fr); }
+  .hh-arch li > span:last-child { grid-column: 2; }
+}

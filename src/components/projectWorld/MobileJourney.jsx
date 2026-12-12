@@ -17,7 +17,7 @@ import ParcelPreview from "../ParcelPreview.jsx";
 
 /** Lateral rail positions — the route weaves rather than running dead straight.
  * One explicit value per stop (Daventry One, OpenClaw, Zarvin One, Sidecar,
- * Help Nearby, GroundRules, Proof First, HeyHab.ai) rather than relying on modulo wraparound. */
+ * Help Nearby, GroundRules, Proof First, HeyHab) rather than relying on modulo wraparound. */
 const RAIL_X = [28, 12, 44, 12, 44, 12, 44, 12];
 
 export default function MobileJourney({ onOpenOverview, reduced }) {

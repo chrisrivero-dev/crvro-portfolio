@@ -50,7 +50,7 @@ const DESCRIPTIONS = {
   "proof-first":
     "Repairs a broken behavior, reruns the same test, and shows the before and after evidence before payment.",
   heyhab:
-    "Organizes the work around customer questions, brings decisions to the owner, and keeps track of whether it got done. Early prototype.",
+    "Prepares replies from answers the owner approved, and brings exceptions back with the reason. In invitation-only early access.",
 };
 
 const PROCESSES = {
@@ -60,7 +60,7 @@ const PROCESSES = {
   "help-nearby": ["ZIP", "Need", "Resource", "Confirm"],
   groundrules: ["Address", "Records", "Findings", "Verify"],
   "proof-first": ["Fail", "Repair", "Same test", "Pass", "Proof"],
-  heyhab: ["Connect", "Review", "Authorize", "See results"],
+  heyhab: ["Approve once", "Routine", "Exceptions", "Owner decides"],
 };
 
 /** Builds a destination card from approved project data. */
@@ -438,14 +438,14 @@ export const STOPS = [
     ],
   },
 
-  // ── 07 · HeyHab.ai ──
+  // ── 07 · HeyHab ──
   // Last port on the route, in the open water east of the Sea of Small,
   // Useful Systems. Harbor sits on the southeast coast; the leg from Proof
   // First runs north and crosses the Help Nearby leg once, over open water.
   {
     id: "heyhab",
-    name: "HEYHAB.AI",
-    sub: "PORT 07 · OPERATIONS",
+    name: "HEYHAB",
+    sub: "PORT 07 · AI BUSINESS ASSISTANT",
     cx: 650,
     cy: 400,
     rx: 72,
@@ -465,7 +465,7 @@ export const STOPS = [
       </>,
       <>
         <Gate x={698} y={392} />
-        <Label x={698} y={404}>owner</Label>
+        <Label x={698} y={404}>approval</Label>
       </>,
     ],
   },

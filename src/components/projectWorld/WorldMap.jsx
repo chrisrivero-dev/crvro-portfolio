@@ -218,7 +218,7 @@ export default function WorldMap({
       role="group"
       aria-label={
         title ||
-        "Illustrated map of Project World. Eight destinations: Daventry One, OpenClaw / Hermes, Zarvin One, Sidecar, Help Nearby, GroundRules, Proof First, HeyHab.ai."
+        "Illustrated map of Project World. Eight destinations: Daventry One, OpenClaw / Hermes, Zarvin One, Sidecar, Help Nearby, GroundRules, Proof First, HeyHab."
       }
     >
       <defs>

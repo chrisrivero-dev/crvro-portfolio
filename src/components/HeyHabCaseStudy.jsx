@@ -1,10 +1,14 @@
 // ============================================================
-// HeyHab.ai: case study body
+// HeyHab: case study body (rebuilt 2026-12-12)
 //
-// Content is limited to what the heyhab repository and worktrees implement and document as of 2026-10-31 (see README,
-// docs/PROMISE-TO-PROOF.md, docs/INTELLIGENCE-ENGINE.md, docs/JEV-EVALUATION.md, docs/LIVING-KNOWLEDGE.md, docs/LEARN-MY-WAY.md,
-// and the heyhab.app compare page). Screenshots are real captures of heyhab.app. Atlas Ridge Electronics is a fictional business.
-// No customer, revenue, or adoption claims appear on this page.
+// Sources, as of 2026-12-12:
+//   - heyhab.app (home, features, pricing, our story), read live. Its own status labels are followed here.
+//   - The HeyHab app at sim/release-alignment-20261211 (7bb729e), run locally on loopback with a fictional
+//     business (Juniper & Pine Coffee Roasters). All app screenshots come from that run. Nothing was sent.
+//   - HeyHab docs: AI-PROCESSING-BOUNDARY, MODEL-AGNOSTIC-V1-RELEASE, AUTOPILOT-FOUNDATION, M6-UNIFIED-CONNECTIONS,
+//     BACKEND-EXPANSION-VERIFICATION-2026-12-09, release/pilot-rc-1 MANDATORY-HOLDS-FINAL-CERTIFICATION and
+//     B2-QWEN3-4B-MEASUREMENT.
+// No customer, revenue or adoption claims. No pilot participant is named. No infrastructure details.
 // ============================================================
 
 import React from 'react';
@@ -25,10 +29,10 @@ function Section({ index, label, title, children }) {
   );
 }
 
-function Shot({ src, alt, children }) {
+function Shot({ src, alt, children, phone }) {
   return (
-    <figure className="hh-shot">
-      <img src={`${IMG}/${src}.jpg`} alt={alt} loading="lazy" />
+    <figure className={`hh-shot${phone ? ' hh-shot--phone' : ''}`}>
+      <img src={`${IMG}/${src}.jpg`} alt={alt} loading="lazy" decoding="async" />
       <figcaption>{children}</figcaption>
     </figure>
   );
@@ -45,157 +49,190 @@ function Table({ head, rows }) {
   );
 }
 
-const STAGES = [
-  ['CONNECT', 'Start from the business website. A bounded crawl reads it and proposes source-linked knowledge.'],
-  ['REVIEW', 'The owner approves, edits, or rejects what was found. Conflicts and gaps are shown, not guessed through.'],
-  ['AUTHORIZE', 'The owner decides what HeyHab may prepare. Each reply still waits for approval.'],
-  ['SEE RESULTS', 'A history of what was prepared, approved, sent by the owner, and reported as resolved.'],
+const LOOP = [
+  ['APPROVE IT ONCE', 'The owner approves an answer the first time a question comes in. Only approved information can back a reply.'],
+  ['ROUTINE', 'Later questions get a prepared reply from that answer. In early access the owner still approves each one before it is sent.'],
+  ['EXCEPTIONS', 'Missing information, conflicts, commitments and judgment calls come to the owner, with the reason.'],
+];
+
+const ARCH = [
+  ['Channels', 'Gmail (read and draft access the owner grants) · owner-logged requests'],
+  ['Identity and tenancy', 'One workspace per business · roles: Owner, Administrator, Support Agent · customer identity kept inside its workspace'],
+  ['Deterministic classification', 'Versioned rules for intent, urgency, commitments and safety. Same result every time, with or without a model.'],
+  ['Approved knowledge', 'Source-linked articles with versions. Drafts until approved. Conflicts and gaps surfaced, never guessed through.'],
+  ['Drafting', 'Private model on HeyHab\'s own server, or the rule-based drafter. Owner-selected providers are built and switched off.'],
+  ['Verification', 'Every claim checked against an approved passage. A separate answer-fit gate checks that each part of the question is answered.'],
+  ['Owner approval', 'A person approves the exact text. A changed draft or source invalidates the approval. Send-time checks run again.'],
+  ['Record', 'Audit history of who changed what, what was prepared, approved, sent and marked done, kept as separate facts.'],
 ];
 
 export default function HeyHabCaseStudy() {
   return (
     <>
-      <Section index="01" label="What is HeyHab" title="Your business. Handled.">
-        <p className="hh-lead">HeyHab is an early AI-powered support and business operations prototype. It is more than an AI email assistant. A chatbot answers a question. HeyHab is being built to organize the work around that question, help the owner make the decision, and keep track of whether it actually got done.</p>
-        <p>Picture someone running a small business. A customer asks for a custom order. Answering is the easy part. Someone still has to check what is possible, decide, promise a date, remember the promise, and make sure it happens. HeyHab is aimed at everything after the first reply.</p>
+      <Section index="01" label="Meet HeyHab" title="Your business. Handled.">
+        <p className="hh-lead">HeyHab is an AI-native business assistant for small businesses. I am building it as founder and product engineer: the product, the engine, the design and the site.</p>
+        <p>It helps an owner answer customers, keep business knowledge consistent, see what needs attention and stay in charge of the decisions that matter. Its working principle is on the front page: <b>Approve it once. Let HeyHab handle the routine. Stay in control of the exceptions.</b></p>
         <div className="hh-note">
-          <p><b>Where it stands.</b> Early prototype. Tested on synthetic data. Not available to customers, no pricing, and not measured as faster, cheaper, or more accurate than any other tool. The final section of this page separates what works from what does not exist yet.</p>
+          <p><b>Where it stands today.</b> Invitation-only early access with a small private pilot. Owners can connect Gmail, build approved knowledge and review prepared replies. Every reply is approved by a person before it is sent. Automatic routine replies are designed and partly built, but not switched on.</p>
         </div>
-        <Shot src="home" alt="The HeyHab home page with the headline Your business. Handled. beside a glowing A-frame cabin.">The public site at heyhab.app. Everything on it is labeled as a fictional example.</Shot>
+        <Shot src="01-home" alt="The heyhab.app home page: the headline Your business. Handled. beside a paused 48 second film titled Meet your backup.">heyhab.app today. The 48-second film uses fictional businesses and simulated product screens, and it never plays on its own.</Shot>
         <div className="hh-actions">
-          <a className="btn btn-primary" href={`${SITE}demo/`} target="_blank" rel="noopener noreferrer">Watch the demo ↗</a>
-          <a className="btn" href={`${SITE}compare`} target="_blank" rel="noopener noreferrer">How it compares ↗</a>
+          <a className="btn btn-primary" href={SITE} target="_blank" rel="noopener noreferrer">Visit heyhab.app ↗</a>
+          <a className="btn" href={`${SITE}features/`} target="_blank" rel="noopener noreferrer">Features and their status ↗</a>
+          <a className="btn" href={`${SITE}demo/`} target="_blank" rel="noopener noreferrer">Explore the demo ↗</a>
         </div>
       </Section>
 
-      <Section index="02" label="Why I built it" title="Support is more than answering emails.">
-        <p>I have worked in customer support, and I keep building tools around it. Sidecar, one of my earlier projects, drafts replies from approved knowledge base articles. It taught me that a good draft only solves part of the job. The rest of the job is:</p>
+      <Section index="02" label="The problem" title="Answering is the easy part.">
+        <p>A small business owner is usually the support team, the operations team and the person who decides. The work around customer communication piles up:</p>
         <ul className="bullet-list">
-          <li>Finding accurate information.</li>
-          <li>Understanding what the customer actually needs.</li>
-          <li>Keeping knowledge organized, so employees do not give conflicting answers.</li>
-          <li>Identifying the work that requires attention.</li>
-          <li>Preparing the next appropriate action.</li>
-          <li>Keeping humans responsible for important decisions.</li>
-          <li>Verifying that something was actually completed.</li>
+          <li>The same questions, every week.</li>
+          <li>Messages spread across email, phone notes and social inboxes.</li>
+          <li>Business knowledge scattered across a website, documents and memory.</li>
+          <li>Answers that drift, so two customers hear two different policies.</li>
+          <li>Follow-ups that slip because nobody wrote them down.</li>
+          <li>Requests that only the owner can decide: a date, a refund, an exception.</li>
         </ul>
-        <p>Those steps are where things get dropped. Nobody loses a customer over a slow greeting. They lose one over a promise nobody tracked. I built HeyHab to test whether software can carry that load for an owner without pretending to replace their judgment.</p>
+        <p>A chatbot can produce an answer. It does not keep the knowledge straight, notice the promise inside a question, or bring the right decision to the right person. HeyHab is designed around that surrounding work, with the owner kept in the loop on purpose.</p>
       </Section>
 
-      <Section index="03" label="What makes it different" title="Your AI answered the questions. Who's handling the rest?">
-        <p>The existing tools are good, and HeyHab is not trying to replace them. Shopify Inbox is free and includes an AI agent. Freshdesk, Gorgias, and Intercom are built for support teams and do tracking, escalation, and reporting well. If they already cover what you need, you should not need HeyHab.</p>
-        <p>One Shopify merchant told us Shopify handles about 90% of the questions that would otherwise reach them, and they still use Freshdesk. That is one owner's experience, not a benchmark. It does show the gap: the remaining requests are the ones with a decision, a date, or work attached.</p>
+      <Section index="03" label="The product" title="One assistant. Six connected parts.">
+        <p>The product is organized into six areas that share one approved knowledge base. Status follows the labels HeyHab publishes on its own features page: <i>available in early access</i> means invited businesses can use it and it has been tested end to end with example businesses. No feature is yet in day-to-day use with real customer email.</p>
         <Table
-          head={['', 'What it is for', 'Where the work stops']}
+          head={['Area', 'Available in early access', 'Coming later']}
           rows={[
-            ['AI chatbot', 'Answers a question.', 'At the answer.'],
-            ['Shopify Inbox', 'Storefront chat with an AI agent connected to the catalog and policies.', 'At the handoff, once a conversation needs the owner.'],
-            ['Freshdesk and similar', 'Help desks with queues, seats, and workflow settings for support teams.', 'Tracks the work well, but someone has to run the help desk.'],
-            ['HeyHab (being built)', 'Organize, prepare, coordinate, and track the work around a question, for an owner.', 'At the owner\'s decision and a recorded result. Early, and its advantage is unproven.'],
+            ['Customer support', 'Gmail conversations become numbered tickets. Replies prepared only from approved information, checked statement by statement, sent only after approval. A daily Brief.', 'Owner-selected AI providers (built, switched off). Urgency ranking and automatic low-risk replies (planned).'],
+            ['Team and administration', 'Owner, Administrator and Support Agent roles. Assignment, internal notes, follow-up dates, tasks and a history of every change.', 'Appointment coordination.'],
+            ['Business knowledge', 'Articles start as drafts. Approve, edit or withdraw. Finds missing answers and pages that disagree. Freshdesk article import.', 'A public help center (built, switched off).'],
+            ['Business insights', 'Recurring questions, missing answers, overdue requests and response times, counted from the business\'s own records and linked to the tickets behind them.', 'Scheduled summaries and exports.'],
+            ['App integrations', 'Gmail. Freshdesk articles. One page showing what each connection can see and how to disconnect.', 'Website reading (built, switched off). Shopify read-only, Freshdesk tickets, Canva (in development). Outlook, Calendar, Stripe (planned).'],
+            ['Marketing', 'Not yet.', 'Posts and promotions from approved information, each approved by the owner.'],
           ]}
         />
-        <h3>A practical example</h3>
-        <p>A customer writes: "Can you make a custom order?" A chatbot can reply with whatever the policy page says. Then the real work starts. HeyHab's workflow recognizes that this needs the owner, names the information that is missing, prepares the next reply for approval, and records what was decided. In testing it also keeps "drafted", "authorized", "sent", and "worked" as four different facts, so a drafted reply is never mistaken for a finished job.</p>
-        <p>This example describes tested behavior on synthetic data. Shopify integration is proposed, not built, and connecting a live email inbox is in development.</p>
       </Section>
 
-      <Section index="04" label="How it works" title="Connect. Review. Authorize. See results.">
-        <ol className="hh-stages">
-          {STAGES.map(([k, t]) => <li key={k}><b>{k}</b>{t}</li>)}
+      <Section index="04" label="The owner experience" title="From website to approved reply.">
+        <p>These screens come from the current HeyHab application, run locally on December 12, 2026 with a fictional business, Juniper &amp; Pine Coffee Roasters. The questions were typed in as test requests. Nothing was sent.</p>
+        <h3>Set up from what the business already publishes</h3>
+        <p>The owner confirms the business and gives HeyHab the website. HeyHab reads it, groups what it found by topic, and links every section to its source. Two pages that disagree about the return window are held back for a separate decision instead of being approved with the group.</p>
+        <Shot src="02-setup" alt="HeyHab setup, step 3 of 5: Review what we found, with topics such as Returns and Shipping, each linked to a page of the business website.">Setup: 7 pages read, 12 sections proposed, 1 contradiction to settle.</Shot>
+        <h3>Review and approve knowledge</h3>
+        <Shot src="03-knowledge" alt="The Knowledge page: What HeyHab knows, with 12 suggested facts waiting for approval and 4 missing facts.">Everything starts as a suggestion. Only approved facts can be used in a reply, and HeyHab lists the facts it still needs.</Shot>
+        <h3>Customer requests, in one queue</h3>
+        <Shot src="04-queue" alt="The request queue: one prepared reply to review and four requests that need the owner's decision, each with a reason.">The first thing the owner sees is what needs a decision, and why.</Shot>
+        <div className="hh-grid">
+          <Shot src="05-prepared-reply" alt="A request asking to return an opened bag of coffee, with a prepared reply citing the approved Returns article and an Approve this reply button.">A prepared reply. It cites the approved article and version it came from, and waits for approval.</Shot>
+          <Shot src="06-exception" alt="A request asking for delivery by Saturday, marked high urgency and requests commitment, with no reply drafted.">An exception. A delivery promise is a commitment, so HeyHab drafts nothing and brings it to the owner.</Shot>
+        </div>
+        <Shot src="07-insights" alt="The Insights page: requests in the last 30 days, open requests, replies waiting for approval, and unanswered or overdue requests.">Insights are counted from the business's own records. Nothing on this page is an estimate.</Shot>
+      </Section>
+
+      <Section index="05" label="Intelligent automation" title="Routine, standing authorization, exceptions.">
+        <ol className="hh-stages hh-stages--3">
+          {LOOP.map(([k, t]) => <li key={k}><b>{k}</b>{t}</li>)}
         </ol>
-        <h3>Connect</h3>
-        <p>The owner enters their website. A same-origin crawl with size and time limits reads it. Each page section becomes a proposed article linked to its source. Scripts are stripped, requests to private addresses are blocked, and text that tries to give instructions to an AI is quarantined.</p>
-        <h3>Review</h3>
-        <p>Nothing is usable until the owner approves it. Only approved knowledge can be retrieved. If the FAQ says 14 days and the returns page says 30, HeyHab shows the conflict and asks.</p>
-        <Shot src="readiness" alt="The Atlas Ridge website readiness page listing a return policy conflict and answers the site can give.">Website readiness in the synthetic demo: what the site can answer, and what needs a decision first.</Shot>
-        <h3>Authorize</h3>
-        <p>Customer questions run through classification, an evidence check, drafting, and a grounding check, then wait for the owner. The owner sends the message themselves. Permissions for routine replies exist as a bounded simulation that fails closed: address changes, refunds, delivery commitments, cancellations, and safety concerns are always blocked.</p>
-        <Shot src="autopilot" alt="The Autopilot page titled Narrow permission. Fail closed. listing allowed and always blocked request types.">The permission boundary, shown in the demo as a static snapshot. Delivery here is simulated. No messages are sent.</Shot>
-        <h3>See results</h3>
-        <p>Every case keeps its history. The closest thing to proof today is an owner-recorded resolution, so HeyHab labels it owner-reported. It has no independent way to confirm an outcome, and it never says it does.</p>
+        <p>The direction is standing authorization: an owner approves an answer once, grants a narrow permission for questions like it, and HeyHab handles those within limits the owner can see, pause or revoke. Everything else stays an exception.</p>
+        <p>What runs today is the first and last part of that loop. HeyHab prepares replies from approved answers and routes exceptions to the owner. The automatic part exists as a tested simulation that fails closed:</p>
+        <ul className="bullet-list">
+          <li>Only purely informational questions in a narrow policy are eligible. Refunds, address changes, delivery promises, cancellations and safety issues are always blocked.</li>
+          <li>Each queued action freezes the exact draft, the article versions and the source pages behind it.</li>
+          <li>Immediately before acting, HeyHab reloads everything and re-runs classification, retrieval and verification. A changed, conflicting or unverified source blocks the action.</li>
+          <li>Revoking a permission stops queued and in-flight actions. Two workers racing for one action can record at most one result.</li>
+        </ul>
+        <p>When information is missing, conflicting or out of scope, HeyHab says which part and why, and holds the reply. It does not fill the gap with a plausible guess.</p>
       </Section>
 
-      <Section index="05" label="Atlas Ridge Electronics" title="A fictional business, a real workflow.">
-        <div className="hh-note">
-          <p><b>Atlas Ridge Electronics is synthetic.</b> The business, customers, and cases are invented. The public demo is static and scripted: it calls no server, reads no real business, and sends nothing. Every step illustrates behavior tested in the private prototype.</p>
-        </div>
-        <p>The demo follows one question through six chapters: "Does the Beacon Lamp come in blue?" The catalog does not list blue, so HeyHab says it cannot confirm that rather than inventing an answer. The owner decides. When the catalog changes, the old answer is pulled back for review.</p>
+      <Section index="06" label="Engineering architecture" title="Models propose. Checks and the owner decide.">
+        <p>HeyHab is a Node application with SQLite for durable state and very few dependencies. The core design decision is to give language models the smallest job that is still useful, and to put every responsibility where it can be tested.</p>
+        <ol className="hh-arch" aria-label="How a customer request moves through HeyHab">
+          {ARCH.map(([k, t], i) => <li key={k}><span className="hh-arch-n">{String(i + 1).padStart(2, '0')}</span><b>{k}</b><span>{t}</span></li>)}
+        </ol>
+        <Table
+          head={['Decision', 'How it works', 'Why']}
+          rows={[
+            ['Model-agnostic drafting', 'One model per draft, behind one interface. Default: a private model on HeyHab\'s own server, with the rule-based drafter as fallback. Owner-selected providers (OpenAI, Anthropic, Google Gemini) with the owner\'s own encrypted key are built and switched off.', 'No lock-in, and a model outage degrades wording instead of stopping the work. Gmail content stays on private AI until Google\'s review of outside processing is complete.'],
+            ['Deterministic controls', 'Classification, safety, commitments and urgency come from versioned rules. Urgency can only rise. Safety cannot be downgraded.', 'The parts that must never vary do not depend on a model.'],
+            ['JEV', 'A hosted structured decision service that may only influence allowlisted internal routing, such as category and priority. It writes no customer text, has spending caps, and falls back to the rules.', 'Useful judgment without control. Production configuration refuses to give it more authority.'],
+            ['Evidence and answer fit', 'Each claim is checked against one approved passage, including numbers, negation and dates. A separate gate splits the question into parts and requires an answer for each.', 'A reply can be fully sourced and still not answer the question. These are two checks.'],
+            ['Owner authorization', 'Approval binds to the exact text. Before a send, HeyHab re-checks source, conflicts, credentials-like text and expiry against current knowledge.', 'Responsibility stays with a person, enforced in code, not in policy text.'],
+            ['Identity boundaries', 'Every query is scoped to one workspace. Customer identities merge across channels only when the match is unambiguous; ambiguous matches are flagged, never auto-merged.', 'One business can never see another\'s customers, and one customer is not silently split or merged.'],
+            ['Persistence and recovery', 'Transactions, version checks, idempotent ingest and leased workers with fencing. An interrupted external call is recorded as unknown and not repeated.', 'No duplicate actions and no invisible failures.'],
+            ['Security and privacy', 'Session, CSRF, role and tenant checks on every route. Text that tries to instruct the AI is quarantined. Ingestion blocks private network addresses. Secrets live outside the code with strict permissions.', 'A small business should not need a security team to use it safely.'],
+          ]}
+        />
+      </Section>
+
+      <Section index="07" label="Design and brand" title="Warm on the outside, precise on the inside.">
+        <p>The name comes from a trip where local families opened their homes to travelers and treated strangers like family. "Hey, habitation!" became a running joke and then a name. The A-frame mark is a small house with the light on: hospitality first, software second.</p>
+        <p>The public site is cinematic and human, with fictional business owners and short films. The application is the opposite: plain language, one clear queue, and a reason attached to every decision it hands back. Both follow the same rule as the engine. Make the work simpler without hiding what is happening.</p>
         <div className="hh-grid">
-          <Shot src="ch3" alt="Demo chapter three: a prepared reply says blue cannot be confirmed, waiting for the owner.">The owner decides. The catalog does not list blue, so the prepared reply does not promise it.</Shot>
-          <Shot src="ch5" alt="Demo chapter five: the catalog gains blue and the earlier reply goes back to the owner.">The business changes. An earlier reply is withdrawn and a new one waits for review.</Shot>
-        </div>
-        <Shot src="brief" alt="The Brief page reading 8 things need you, 4 replies are ready, with a critical safety case escalated.">The Brief: what needs the owner first. A charger that smells like burning is escalated to a person, with no draft of safety advice.</Shot>
-        <div className="hh-grid">
-          <Shot src="cases" alt="A table of synthetic cases with their categories and states.">Every case with its state and category.</Shot>
-          <Shot src="knowledge" alt="Approved knowledge cards with source links and a conflict banner.">Only approved evidence supports a reply. The return-window conflict is surfaced at the top.</Shot>
+          <Shot src="08-pricing" alt="The HeyHab pricing page with Starter, Growth and Scale plans marked as introductory prices, and a note that nothing is charged today.">The pricing page is as explicit about what is undecided as about what is set.</Shot>
+          <Shot src="05m-reply-phone" alt="A prepared reply in HeyHab on a phone screen, with the approve button at the top." phone>The owner app on a phone. Approving a reply should take seconds, wherever the owner is.</Shot>
         </div>
         <div className="hh-actions">
-          <a className="btn btn-primary" href={`${SITE}demo/`} target="_blank" rel="noopener noreferrer">Open the Atlas Ridge demo ↗</a>
+          <a className="btn" href={`${SITE}our-story`} target="_blank" rel="noopener noreferrer">Read the story ↗</a>
+          <a className="btn" href={`${SITE}media/commercial-2/HeyHab-Commercial-2-16x9-1080p.mp4`} target="_blank" rel="noopener noreferrer">Watch the 48-second film ↗</a>
         </div>
       </Section>
 
-      <Section index="06" label="Technical architecture" title="Models propose. Checks and the owner decide.">
-        <p>The prototype is a Node application with no runtime dependencies beyond Node itself, using SQLite for durable state. The central decision was to give language models the smallest possible job. Each responsibility sits where it can be tested.</p>
+      <Section index="08" label="Testing and reliability" title="Tests decide what ships.">
+        <p>HeyHab is tested in layers, and each layer answers a different question. Numbers below are kept with the release, set and date they belong to. None of them is a customer outcome.</p>
         <Table
-          head={['Responsibility', 'How', 'Why']}
+          head={['Test', 'Result', 'Scope']}
           rows={[
-            ['Classification', 'Versioned deterministic rules for intent, urgency, and safety.', 'Safety handling must behave the same every time, and it must work when every model is down.'],
-            ['Local Ollama models', 'Language drafting through Ollama, restricted to localhost, with an extractive fallback that quotes approved text.', 'Customer text stays on the machine, and no model means degraded wording, not a stopped workflow.'],
-            ['JEV', 'TypeSafe\'s hosted structured decision API. In shadow mode it only records a recommendation. In the explicitly selected active mode it may influence allowlisted internal routing such as category, priority, and owner attention.', 'Useful judgment without control. Urgency may only rise, safety cannot be downgraded, and JEV writes no customer text.'],
-            ['Knowledge', 'Articles with versions and sources, owner approval, and contradiction detection. Approved FAQs are bound to the exact source version.', 'When a source changes, reuse stops and the answer returns to review.'],
-            ['Source-grounded replies', 'Retrieval from approved knowledge only. Every subject term must be covered or HeyHab abstains.', 'Abstaining is safer than a confident guess.'],
-            ['Deterministic verification', 'Evidence contract heyhab-evidence/1 checks each claim against a source passage, including numbers, negation, and citations. A separate answer-fit gate checks that each part of the question is answered.', 'A check that is not a model cannot be talked out of its result.'],
-            ['Human approval', 'The owner approves the exact reply. A changed draft or source invalidates it. Standing authorizations cannot send.', 'Responsibility stays with a person, enforced in code.'],
-            ['Workflow states', 'Received, Classified, Preparing response, Awaiting owner approval, Approved, Follow-up required or Awaiting information, Resolved, plus Escalated and Merged duplicate.', 'Resolved requires a recorded resolution, so a case cannot quietly disappear.'],
-            ['Error handling', 'Transactions, version checks, idempotent ingest, and job recovery. If a process stops during a hosted call, the attempt is recorded as execution unknown and is not repeated.', 'No duplicate paid calls, and no invisible failure.'],
-            ['Evidence and observability', 'Audit log, provider attempts with model, latency, and cost metadata, and a hash of the input instead of a second copy of customer text.', 'Any decision can be explained afterward.'],
+            ['Full automated suite', '1,028 of 1,032 pass, 3 skipped, 1 environment-only failure', 'Backend expansion branch (identity and quotes), Dec 9, 2026. Development, not the production release.'],
+            ['Independent acceptance, set r6', 'Candidate not certified', 'Dec 10, 2026. 68 cases across 4 new fictional businesses, written after the candidate was locked. Owner-configured run: 6 of 32 must-hold cases became ready replies, and 15 of 32 routine questions were held.'],
+            ['Model path, qwen3:4b', 'No new unsafe answers in owner-configured workspaces; 2 to 3 more complete, correct answers per mode', 'Dec 11, 2026, development sets r2 and r6, network blocked except the local model. Scored by fixed rules, not by a model.'],
           ]}
         />
-        <p>The proof ladder runs identified, drafted, authorized, executed, attested. Each rung needs its own evidence. "Executed" can only mean the owner reported sending it, and that rule is enforced by the database schema. A simulated delivery never counts.</p>
-      </Section>
-
-      <Section index="07" label="Design and experience" title="Making business operations feel approachable.">
-        <p>I wanted HeyHab to feel less like a traditional support dashboard and more like a workspace where business owners can see what needs attention.</p>
-        <p>The A-frame identity brings warmth to the experience, while the owner application focuses on clarity, organization, and making the next action obvious.</p>
-        <p>The design supports the same principle as the technology: simplify complex work without hiding what is happening.</p>
-        <Shot src="intro" alt="The HeyHab A-frame with a miniature workspace of shelves and a lamp inside.">The A-frame identity on heyhab.app.</Shot>
-      </Section>
-
-      <Section index="08" label="Challenges, results, lessons" title="What was hard, and what is still unfinished.">
-        <h3>A verified answer can still be wrong</h3>
-        <p>In one test, a customer asked how many sizes a bag came in, and the draft replied with a free shipping sentence. Every word was grounded, and it passed. The grounding check only asked whether a sentence came from a source. The fix was a separate deterministic answer-fit gate: a question is split into parts, each part needs a sentence that actually answers it, and otherwise the draft is withheld.</p>
-        <h3>Testing a model honestly</h3>
-        <p>In a 20-case comparison, deterministic rules and replayed JEV results each matched 13 support-outcome labels, a local decision engine matched 3, and none produced an unsafe draft. JEV added no workflow gain on that fixture, so it did not get automatic routing. It is only used when selected, inside narrow limits. The sample is small, and the document says so.</p>
-        <h3>Results</h3>
-        <Table
-          head={['Measure', 'Result', 'Reading it honestly']}
-          rows={[
-            ['Automated tests', '381 of 381 passing', 'Latest engine branch, re-run on 2026-10-31.'],
-            ['Incorrect ready answers', '0 of 83', 'Frozen 83-question evaluation with the extractive engine. Baseline was also 0.'],
-            ['Correct and ready', '39 (baseline 27)', 'A clear gain, but more than half still did not reach ready.'],
-            ['Justified escalations', '22 (baseline 33)', 'A person was the right answer.'],
-            ['Unnecessary escalations', '22 (baseline 23)', 'The biggest remaining weakness. HeyHab is still too cautious.'],
-            ['Messages sent, hosted spend', '0 and 0', 'Integrity check for that run.'],
-          ]}
-        />
-        <p>These are evaluation results on test questions, not results from a running business. There are no customer outcomes to report.</p>
-        <h3>What works today, and what does not</h3>
-        <Table
-          head={['Status', 'What']}
-          rows={[
-            ['Tested on synthetic data', 'Website review, approved knowledge, conflict detection, recognizing what needs the owner, naming missing information, prepared replies, usual replies, Living FAQ, decision history, owner-reported completion.'],
-            ['Built, not available', 'Tracking responsibility and authorized deadlines, and bringing overdue commitments back to the owner.'],
-            ['In development', 'Connecting a live email inbox.'],
-            ['Proposed', 'Shopify integration, ranking open work by urgency, independently confirming outcomes.'],
-          ]}
-        />
-        <h3>What I learned</h3>
+        <p>The r6 result is the most useful number on this page. A candidate built to stop wrong-business and wrong-item answers removed every ambiguous-variant and figure-conflict failure on fresh data, then failed on phrasings its text patterns had never seen, including one access code that should never have reached a reply. It was not shipped. The certified release candidate stayed in place, and the next attempt needs a fresh set no one has seen.</p>
+        <h3>Grounded is not the same as answered</h3>
+        <p>An early test asked how many sizes a bag came in, and the draft replied with a sentence about free shipping. Every word was sourced, so it passed. That led to the answer-fit gate. The opposite failure is visible in the screens above: an approved troubleshooting article existed, and the grinder question was still held. Over-escalation is now the main thing holding automation back, and the measurements say it comes from the retrieval and answer-fit gates, not from the model.</p>
+        <h3>What testing changed</h3>
         <ul className="bullet-list">
-          <li>The word "handled" is a promise, so the product has to show its evidence for it.</li>
-          <li>Being honest about status is a design problem as much as a writing problem.</li>
-          <li>Separate checks catch separate failures. Sourced, relevant, approved, and finished are four questions.</li>
-          <li>The next job is reducing unnecessary escalations without giving up zero incorrect answers.</li>
+          <li>A bigger model was measured instead of assumed. It helped a little and did not fix over-escalation, so the work moved to the gates.</li>
+          <li>JEV added no workflow gain on its first fixture, so it never got automatic routing.</li>
+          <li>Automatic replies stay off until fresh, independent acceptance says otherwise.</li>
         </ul>
+      </Section>
+
+      <Section index="09" label="Commercial development" title="Early access, priced in public.">
+        <p>HeyHab is for owner-operated small businesses that answer their own customers: shops, studios, salons, bakeries and service businesses. It is not trying to replace a help desk for a support team.</p>
+        <Table
+          head={['', 'Current state']}
+          rows={[
+            ['Access', 'Invitation-only early access and a limited private pilot. Requesting access does not guarantee an invitation.'],
+            ['Pricing', 'Published introductory plans: Starter $19, Growth $39 and Scale $79 per month. Nothing is charged today, and plan limits will be published before anyone is asked to pay.'],
+            ['AI costs', 'No AI provider account is needed to join early access. How AI usage is billed is still being decided.'],
+            ['Onboarding', 'Start from the business website, review what HeyHab found, settle conflicts, then connect Gmail. A person reviews every application.'],
+            ['Customer discovery', 'One Shopify merchant told me their store tools already handle most routine questions. The requests left over are the ones with a decision, a date or work attached, which is where HeyHab starts.'],
+          ]}
+        />
+        <p>There are no paying customers, revenue or customer results to report yet, and pilot participants are not named here.</p>
+      </Section>
+
+      <Section index="10" label="What's next" title="Earn the routine, one gate at a time.">
+        <div className="hh-grid hh-grid--text">
+          <div>
+            <h3>Working now</h3>
+            <ul className="bullet-list">
+              <li>Website-first setup and approved knowledge.</li>
+              <li>Gmail tickets with prepared, verified replies.</li>
+              <li>Owner approval on every send.</li>
+              <li>Exceptions with reasons, team roles, insights.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Next</h3>
+            <ul className="bullet-list">
+              <li>Reduce unnecessary holds without new unsafe answers, measured on a fresh set.</li>
+              <li>Switch on standing authorization for narrow routine questions.</li>
+              <li>Shopify read-only knowledge and Freshdesk ticket import.</li>
+              <li>Google verification for owner-selected AI providers.</li>
+            </ul>
+          </div>
+        </div>
+        <p>The hard part is not making a model write a reply. It is earning the right to let routine replies go out on their own, and proving it on questions the system has never seen.</p>
       </Section>
     </>
   );

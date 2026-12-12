@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:18:50.185Z",
+  "generatedAt": "2026-12-12T15:57:38.693Z",
   "destinations": {
     "work": {
       "label": "Project World",
@@ -46,7 +46,7 @@
       "href": "/projects/groundrules"
     },
     "heyhab": {
-      "label": "HeyHab.ai",
+      "label": "HeyHab",
       "href": "/projects/heyhab"
     },
     "parcel-engine": {
@@ -483,9 +483,9 @@
       "id": "heyhab-summary-43",
       "section": "project",
       "slug": "heyhab",
-      "text": "HeyHab.ai: Your business. Handled. HeyHab is an early AI support and business operations prototype for owners. It is more than an AI email assistant: a chatbot answers a question, while HeyHab is being built to organize the work around that question, prepare the next step, bring decisions to the owner, and keep track of whether the work actually got done.",
+      "text": "HeyHab: Your business. Handled. HeyHab is an AI-native business assistant for small businesses. It turns customer email into tickets, prepares replies only from information the owner has approved, checks every statement before the owner sees it, and brings missing information, conflicts and commitments back to the owner with the reason. Approve it once. Let HeyHab handle the routine. Stay in control of the exceptions.",
       "tags": [
-        "Product / Support operations",
+        "Product / AI business assistant",
         "heyhab"
       ]
     },
@@ -493,7 +493,7 @@
       "id": "heyhab-problem-44",
       "section": "project",
       "slug": "heyhab",
-      "text": "Customer support is more than answering. Someone still has to find accurate information, keep answers consistent, notice what needs attention, prepare the next action, make the decisions that matter, and confirm the work was finished. Tools like Shopify Inbox can handle many routine questions, and help desks like Freshdesk are built for support teams. HeyHab does not replace them and does not claim to. It targets a specific gap: the unfinished work left after an AI answers, for an owner who does not want to run a help desk.",
+      "text": "A small business owner is the support team, the operations team and the person who decides. The same questions repeat, knowledge is scattered, answers drift, follow-ups slip, and some requests only the owner can decide. A chatbot produces an answer. HeyHab is designed around the work surrounding that answer: keeping knowledge approved and consistent, noticing the promise inside a question, and bringing the right decision to the owner.",
       "tags": [
         "heyhab",
         "problem"
@@ -503,7 +503,7 @@
       "id": "heyhab-built-45",
       "section": "project",
       "slug": "heyhab",
-      "text": "Connect and review: a bounded website crawl turns pages into source-linked proposed knowledge. Conflicts are surfaced, and only owner-approved knowledge can be used. Prepared replies: deterministic rules classify each request, approved evidence is checked first, and replies are drafted by a local Ollama model on the same machine or by a deterministic extractive fallback. Every claim is verified against an approved source, and unsupported questions escalate to the owner instead of being guessed. Human approval: the owner approves every reply and sends it themselves. HeyHab does not send customer messages today, and connecting a live inbox is still in development. Follow-through: an obligation ledger keeps drafted, authorized, sent, and worked as four separate facts, and labels completion as owner-reported, never as independently verified.",
+      "text": "Website-first setup: HeyHab reads the business website, proposes source-linked knowledge, and holds back pages that disagree. Only approved knowledge can back a reply. Gmail tickets and prepared replies: each new conversation becomes a numbered ticket. Replies are drafted by a private model on HeyHab's own server or a rule-based drafter, checked claim by claim, and sent only after the owner or an authorized administrator approves them. Exceptions with reasons: commitments, refunds, safety issues, missing or conflicting information go to the owner instead of being guessed. Team roles, internal notes, tasks, follow-up dates and insights counted from the business's own records.",
       "tags": [
         "heyhab",
         "built"
@@ -513,7 +513,7 @@
       "id": "heyhab-outcome-46",
       "section": "project",
       "slug": "heyhab",
-      "text": "A working prototype with a public synthetic demonstration, 381 passing automated tests on the latest engine branch, and zero incorrect ready answers in a frozen 83-question evaluation. It has not been measured as faster, cheaper, or more accurate than any other tool.",
+      "text": "A working product in invitation-only early access: Gmail tickets, approved knowledge, verified prepared replies, owner approval on every send, team roles and insights. Introductory pricing is published and nothing is charged yet. There are no customer results to report.",
       "tags": [
         "heyhab",
         "outcome"
@@ -523,7 +523,7 @@
       "id": "heyhab-status-47",
       "section": "project",
       "slug": "heyhab",
-      "text": "Works today in tests on synthetic data: website review, approved knowledge, conflict detection, classification, prepared replies with evidence checks, owner approval, usual replies, Living FAQ, and decision history. Built but not available to customers: tracking responsibility and authorized deadlines, and returning overdue commitments to the owner. Proposed or in development: a live email inbox, a Shopify integration, urgency ranking, and independent confirmation of outcomes. The public Atlas Ridge Electronics demonstration is a fictional business with static, scripted data. HeyHab is not available to customers and has no pricing yet.",
+      "text": "Available in early access: Gmail tickets, approved knowledge, verified prepared replies, owner approval on every send, team roles, insights and Freshdesk article import. Built and switched off: owner-selected AI providers, website reading as a connection, and a public help center. In development or planned: automatic replies for low-risk questions within permissions the owner grants, Shopify read-only knowledge, Freshdesk ticket import, urgency ranking and marketing. Invitation-only. Introductory plans are $19, $39 and $79 per month; nothing is charged today. No paying customers or customer outcomes are claimed.",
       "tags": [
         "heyhab",
         "status",
@@ -531,27 +531,38 @@
       ]
     },
     {
-      "id": "heyhab-learned-48",
+      "id": "heyhab-demo-48",
       "section": "project",
       "slug": "heyhab",
-      "text": "A reply can be fully sourced and still not answer the question. Grounding and answering are separate checks. Escalating honestly is a feature, but unnecessary escalations are still a cost to measure. Models can propose. Deterministic checks and the owner decide.",
+      "text": "Interactive demo: https://heyhab.app/demo/",
+      "tags": [
+        "heyhab",
+        "demo",
+        "try"
+      ]
+    },
+    {
+      "id": "heyhab-learned-49",
+      "section": "project",
+      "slug": "heyhab",
+      "text": "A reply can be fully sourced and still not answer the question. Grounding and answer fit are separate checks. Over-escalation is the main thing standing between prepared replies and automatic ones. Fresh, independent test sets decide what ships. A candidate that failed one was not shipped.",
       "tags": [
         "heyhab",
         "learned"
       ]
     },
     {
-      "id": "heyhab-stack-49",
+      "id": "heyhab-stack-50",
       "section": "project",
       "slug": "heyhab",
-      "text": "Application: Node.js, node:sqlite, node:http, node:test · AI: Local models via Ollama, Deterministic extractive fallback, JEV structured decisions · Public site: Static HTML, CSS, and JavaScript, Vercel",
+      "text": "Application: Node.js, node:sqlite, node:http, node:test · AI: Private model on HeyHab's server, Rule-based drafter fallback, Deterministic classification and verification, JEV structured decisions · Integrations: Gmail API, Freshdesk article import · Public site: Static HTML, CSS and JavaScript, Vercel",
       "tags": [
         "heyhab",
         "stack"
       ]
     },
     {
-      "id": "parcel-engine-summary-50",
+      "id": "parcel-engine-summary-51",
       "section": "project",
       "slug": "parcel-engine",
       "text": "Parcel Reconstruction Workbench: Legal descriptions to reviewed parcel geometry. A local workbench that reads a metes-and-bounds legal description, links every course to its source text, rebuilds the geometry without guessing, investigates discrepancies, and leaves every proposed correction to a mapping technician.",
@@ -561,7 +572,7 @@
       ]
     },
     {
-      "id": "parcel-engine-problem-51",
+      "id": "parcel-engine-problem-52",
       "section": "project",
       "slug": "parcel-engine",
       "text": "A legal description is read one course at a time, and a single misread digit can move every point after it. When the shape does not close, someone has to find out why without changing what the record says. The earlier Parcel Engine drew whatever it could: it assumed a north tangent when none was stated, skipped curves it could not resolve, and reported closure even for incomplete traverses. The workbench was rebuilt around the opposite rule: never draw what the description does not support.",
@@ -571,7 +582,7 @@
       ]
     },
     {
-      "id": "parcel-engine-built-52",
+      "id": "parcel-engine-built-53",
       "section": "project",
       "slug": "parcel-engine",
       "text": "Source-linked interpretation: every bearing, distance and curve value is tied to its exact span in the text, and every course clause becomes a call. Nothing is skipped. Exact geometry chains: integer arc-second angles and exact unit conversions. Tangency, handedness and missing values are never assumed, and nothing is placed after an unresolved course. Discrepancy investigation: a bounded search over common slips such as a misread degree digit, each candidate rebuilt and validated independently and marked PROPOSED, never applied. Technician review in a local browser workbench, with layers for original, derived, candidate and reference geometry, and exports to SVG, HTML report, CSV, JSON, DXF with true arcs and ArcGIS traverse files.",
@@ -581,7 +592,7 @@
       ]
     },
     {
-      "id": "parcel-engine-outcome-53",
+      "id": "parcel-engine-outcome-54",
       "section": "project",
       "slug": "parcel-engine",
       "text": "A local release candidate that passed an independent holdout acceptance suite with synthetic descriptions. Proposed corrections are reported for review and are never applied automatically.",
@@ -591,7 +602,7 @@
       ]
     },
     {
-      "id": "parcel-engine-status-54",
+      "id": "parcel-engine-status-55",
       "section": "project",
       "slug": "parcel-engine",
       "text": "Works locally today: text, PDF and image input with optional local OCR, source-linked course table, exact line and curve geometry, closure only for complete traverses, discrepancy investigation, derived missing values from stated constraints, technician decisions, and exports. Release candidate for controlled technician evaluation only. Windows, ArcGIS Pro and MicroStation acceptance are pending. Local coordinates only, with no georeferencing. Not supported: spirals, PLSS and lot-and-block descriptions without metes, handwriting, and isolating two simultaneous errors.",
@@ -602,7 +613,7 @@
       ]
     },
     {
-      "id": "parcel-engine-learned-55",
+      "id": "parcel-engine-learned-56",
       "section": "project",
       "slug": "parcel-engine",
       "text": "A partial result that says where it stopped is worth more than a complete-looking parcel that hides a guess. Closure alone is weak evidence. A candidate is stronger when an independent statement in the description, such as a parallel line, also supports it. Safeguards belong in tests that run against the production kernel, not in documentation.",
@@ -612,7 +623,7 @@
       ]
     },
     {
-      "id": "parcel-engine-stack-56",
+      "id": "parcel-engine-stack-57",
       "section": "project",
       "slug": "parcel-engine",
       "text": "Core: Python 3.11+, Exact fractions and arc-seconds, pydantic · Workbench: Standard library local server, Browser UI, no framework, Optional Tesseract OCR · Export: DXF with true arcs, ArcGIS traverse files, SVG, CSV, JSON, HTML report",
@@ -622,7 +633,7 @@
       ]
     },
     {
-      "id": "about-bio-57",
+      "id": "about-bio-58",
       "section": "about",
       "slug": "about",
       "text": "I'm Christopher. I build practical AI systems and internal tools for support, automation, and GIS/CAD. Most of them start with problems I've dealt with myself. I started in GIS/CAD support and gradually moved deeper into automation and human-supervised AI. I built my own local AI workstation and use Hermes every day to organize projects, investigate problems, and troubleshoot bugs. I still make the final calls. I usually have more ideas than time. I keep improving the systems I already use and start new projects when I see a problem worth solving.",
@@ -633,7 +644,7 @@
       ]
     },
     {
-      "id": "about-facts-58",
+      "id": "about-facts-59",
       "section": "about",
       "slug": "about",
       "text": "Based in Lakewood, CA (Pacific time). Currently building automation and AI tooling. Open to automation, AI support, and GIS/CAD ops work. Background in CAD/GIS, Python, and on-device AI.",
@@ -644,7 +655,7 @@
       ]
     },
     {
-      "id": "skills-languages-59",
+      "id": "skills-languages-60",
       "section": "skills",
       "slug": "skills",
       "text": "languages: Python, JavaScript, SQL, Bash, HTML / CSS",
@@ -654,7 +665,7 @@
       ]
     },
     {
-      "id": "skills-data-infra-60",
+      "id": "skills-data-infra-61",
       "section": "skills",
       "slug": "skills",
       "text": "data & infra: SQLite, Postgres, JSON / JSONL, Git / GitHub, Railway, REST APIs",
@@ -664,7 +675,7 @@
       ]
     },
     {
-      "id": "skills-AI-support-systems-61",
+      "id": "skills-AI-support-systems-62",
       "section": "skills",
       "slug": "skills",
       "text": "AI & support systems: OpenAI API, OpenClaw, KB-grounded drafting, RAG-style retrieval, Prompt guardrails, Canned response workflows",
@@ -674,7 +685,7 @@
       ]
     },
     {
-      "id": "skills-GIS-CAD-62",
+      "id": "skills-GIS-CAD-63",
       "section": "skills",
       "slug": "skills",
       "text": "GIS & CAD: ArcGIS Pro, QGIS, PostGIS, AutoCAD, MicroStation, Civil 3D, Shapefile / GeoPackage",
@@ -684,7 +695,7 @@
       ]
     },
     {
-      "id": "skills-automation-63",
+      "id": "skills-automation-64",
       "section": "skills",
       "slug": "skills",
       "text": "automation: Telegram Bot API, GitHub Actions, cron / scheduled jobs, Python scripts, Excel automation, pandas / openpyxl",
@@ -694,7 +705,7 @@
       ]
     },
     {
-      "id": "skills-ops-testing-64",
+      "id": "skills-ops-testing-65",
       "section": "skills",
       "slug": "skills",
       "text": "ops & testing: Structured logging, CLI tools, curl / API testing, Railway deploy logs, Local test scripts, Lightweight dashboards",
@@ -704,7 +715,7 @@
       ]
     },
     {
-      "id": "contact-email-65",
+      "id": "contact-email-66",
       "section": "contact",
       "slug": "contact",
       "text": "Email is the fastest way to reach Christopher: contact@crvro.com. He usually replies within a day.",
@@ -714,7 +725,7 @@
       ]
     },
     {
-      "id": "contact-github-66",
+      "id": "contact-github-67",
       "section": "contact",
       "slug": "contact",
       "text": "GitHub: github.com/chrisrivero-dev",
@@ -724,7 +735,7 @@
       ]
     },
     {
-      "id": "contact-linkedin-67",
+      "id": "contact-linkedin-68",
       "section": "contact",
       "slug": "contact",
       "text": "LinkedIn: https://www.linkedin.com/in/christopherarivero",

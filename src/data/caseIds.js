@@ -3,7 +3,7 @@
 //
 // Source of truth is the project registry (src/data/projects.js), never a
 // hand-typed list. A case ID is `<collection letter>-<registry n>`:
-//   PROJECTS      -> "C-<n>"   (C-01 Sidecar ... C-08 HeyHab.ai)
+//   PROJECTS      -> "C-<n>"   (C-01 Sidecar ... C-08 HeyHab)
 //   GIS_PROJECTS  -> "G-<n>"   (G-01 Parcel Reconstruction Workbench)
 // The registry `n` repeats across the two collections (Sidecar and Parcel
 // Engine are both "01"), so the collection letter is part of the ID.
