@@ -141,7 +141,7 @@ export default function ProjectWorld() {
 
         <div className="pw-intro">
           <p>Each one started with a problem I cared enough to solve.</p>
-          <p className="cap">Depart Daventry One · six ports of call · ship at anchor</p>
+          <p className="cap">Depart Daventry One · seven ports of call · ship at anchor</p>
           <div className="pw-topctl">
             <a className="pwbtn" href="#about">
               Skip journey ↓
