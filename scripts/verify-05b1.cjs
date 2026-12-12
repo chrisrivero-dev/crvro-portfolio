@@ -108,20 +108,15 @@ function recorder(page, mode) {
   p = await notePt(page, 'parcel-engine', 0.5, 0.6);
   await page.mouse.move(p.x, p.y); await sleep(250);
   const tag2 = await page.$eval('.ws3d__tag', (e) => e.textContent).catch(() => '');
-  check('mouse 3: hovering a note names it (case ID, title)', /G-01 · Parcel Engine · pinned note/.test(tag2), tag2);
+  check('mouse 3: hovering a note names it (case ID, title)', /G-01 · Parcel Reconstruction Workbench · pinned note/.test(tag2), tag2);
   await page.mouse.click(p.x, p.y);
   await settled(page, 'note', '/#plans/parcel-engine'); await rec('note-parcel-engine');
   check('mouse 4: clicking the note brings the camera down onto it (/#plans/parcel-engine)', true);
   report.measures.noteDesktop = await noteSize(page, 'parcel-engine');
   report.measures.collideNoteDesktop = await collisions(page, 'parcel-engine');
   check('mouse 5: the note fills most of the frame and is not blocked by any prop', report.measures.noteDesktop.note.h > 500 && !report.measures.collideNoteDesktop.blocked && !report.measures.collideNoteDesktop.inside.length, JSON.stringify(report.measures));
-  // the printed repository stamp opens the registry's repository in a new tab
-  const popup = new Promise((res) => browser.once('targetcreated', (t) => res(t.url())));
-  p = await stampPt(page, 'parcel-engine', 'repo'); await page.mouse.click(p.x, p.y);
-  const popUrl = await Promise.race([popup, sleep(4000).then(() => null)]);
-  check('mouse 6: pressing the printed REPOSITORY stamp opens the registry repo in a new tab', popUrl === 'https://github.com/chrisrivero-dev/parcel-engine' || /parcel-engine/.test(popUrl || ''), popUrl);
-  for (const pg of await browser.pages()) if (pg !== page && /github/.test(pg.url())) await pg.close();
-  await page.bringToFront();
+  // the registry has no public repository for this project now (the workbench repository is private), so the note prints no REPOSITORY stamp
+  check('mouse 6: a note prints a REPOSITORY stamp only when the registry has a public repository', await page.evaluate(() => !window.__WS__.engine.notes.find((n) => n.userData.note.slug === 'parcel-engine').userData.note.rects.some((r) => r.kind === 'repo')));
   p = await stampPt(page, 'parcel-engine', 'case'); await page.mouse.click(p.x, p.y);
   await page.waitForFunction(() => location.pathname === '/projects/parcel-engine', { timeout: 8000 }); await sleep(900);
   await rec('case-study');
@@ -165,11 +160,10 @@ function recorder(page, mode) {
   const focusName = await page.evaluate(() => document.activeElement.textContent);
   await page.keyboard.press('Enter');
   await settled(page, 'note', '/#plans/parcel-engine'); await rec('enter-note');
-  check('keys 2: the note buttons are reachable by Tab and open the note', /Parcel Engine note/.test(focusName), focusName);
+  check('keys 2: the note buttons are reachable by Tab and open the note', /Parcel Reconstruction Workbench note/.test(focusName), focusName);
   const ctxText = await page.$eval('.ws3d__row--ctx', (e) => e.textContent);
-  check('keys 3: the note offers Read case study, Repository and Back to the sheet as real controls', /Read case study/.test(ctxText) && /Repository/.test(ctxText) && /Back to the sheet/.test(ctxText), ctxText);
-  const repoHref = await page.$eval('.ws3d__row--ctx a', (a) => a.href);
-  check('keys 4: the repository link is the registry repo URL', repoHref === 'https://github.com/chrisrivero-dev/parcel-engine', repoHref);
+  check('keys 3: the note offers Read case study and Back to the sheet as real controls, and Repository only for a public repo', /Read case study/.test(ctxText) && !/Repository/.test(ctxText) && /Back to the sheet/.test(ctxText), ctxText);
+  check('keys 4: no repository link is shown for a private repository', !(await page.$('.ws3d__row--ctx a')));
   await page.keyboard.press('Escape');
   await settled(page, 'plans', '/#plans'); await rec('esc-to-plans');
   await page.keyboard.press('Escape');

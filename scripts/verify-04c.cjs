@@ -204,7 +204,7 @@ const pwStop = (page) => page.$eval('.pw-progress span', (e) => e.textContent.tr
     ['/#about', () => !!document.querySelector('section#about'), '/#about'],
     ['/projects/proof-first', () => /Proof First/.test(document.title) && !window.__WS__, '/projects/proof-first'],
     ['/projects/predmkt-bot', () => /Predmkt/.test(document.title), '/projects/predmkt-bot (unlisted, direct link)'],
-    ['/projects/parcel-engine', () => /Parcel Engine/.test(document.title), '/projects/parcel-engine'],
+    ['/projects/parcel-engine', () => /Parcel Reconstruction Workbench/.test(document.title), '/projects/parcel-engine'],
   ]) {
     const p = await open(browser, u, { wait3d: false }); await sleep(900);
     check(`deep link ${name} works`, await p.evaluate(test));

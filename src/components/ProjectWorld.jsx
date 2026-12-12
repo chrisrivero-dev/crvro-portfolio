@@ -10,6 +10,7 @@
 // Mobile gets a dedicated vertical journey (MobileJourney).
 // ============================================================
 
+import ParcelPreview from "./ParcelPreview.jsx";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import DestinationCard from "./projectWorld/DestinationCard.jsx";
@@ -177,7 +178,7 @@ export default function ProjectWorld() {
                       type="button"
                       className="pw-pop-close"
                       onClick={() => setSideOpen(false)}
-                      aria-label="Close Parcel Engine note"
+                      aria-label="Close Parcel Reconstruction Workbench note"
                     >
                       ✕ close
                     </button>
@@ -193,6 +194,7 @@ export default function ProjectWorld() {
                       {SIDE_ISLAND.title} <em>{SIDE_ISLAND.em}</em>
                     </h3>
                     <p className="pr-desc">{SIDE_ISLAND.desc}</p>
+                    <ParcelPreview compact />
                     <a className="pr-cta-link" href={`/projects/${SIDE_ISLAND.slug}`}>
                       View case study <span className="ar">→</span>
                     </a>

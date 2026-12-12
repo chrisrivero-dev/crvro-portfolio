@@ -34,12 +34,12 @@ const MODES = [
     key: 'gis',
     tab: 'GIS SYSTEMS',
     accent: '#4A6B3F',
-    caption: 'Legal description → COGO calls → Geometry → Closure check',
+    caption: 'Legal description → Source-linked courses → Geometry → Review',
     steps: [
       { label: 'Legal description', state: 'incoming' },
-      { label: 'COGO calls', state: 'processing' },
+      { label: 'Source-linked courses', state: 'processing' },
       { label: 'Geometry', state: 'processing' },
-      { label: 'Closure check', state: 'verified' },
+      { label: 'Technician review', state: 'verified' },
     ],
   },
 ];

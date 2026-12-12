@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T22:37:11.953Z",
+  "generatedAt": "2026-12-12T13:18:50.185Z",
   "destinations": {
     "work": {
       "label": "Project World",
@@ -50,7 +50,7 @@
       "href": "/projects/heyhab"
     },
     "parcel-engine": {
-      "label": "Parcel Engine",
+      "label": "Parcel Reconstruction Workbench",
       "href": "/projects/parcel-engine"
     }
   },
@@ -554,9 +554,9 @@
       "id": "parcel-engine-summary-50",
       "section": "project",
       "slug": "parcel-engine",
-      "text": "Parcel Engine: Local metes-and-bounds parser and parcel geometry validator. A local Python tool that parses metes-and-bounds legal descriptions into structured COGO calls, builds preview geometry, checks closure/misclosure, and exports DXF or GeoJSON for mapping workflow testing. No official County data, real APNs, private legal descriptions, Q-drive files, or production records are included.",
+      "text": "Parcel Reconstruction Workbench: Legal descriptions to reviewed parcel geometry. A local workbench that reads a metes-and-bounds legal description, links every course to its source text, rebuilds the geometry without guessing, investigates discrepancies, and leaves every proposed correction to a mapping technician.",
       "tags": [
-        "Local Tool",
+        "Local Tool / GIS",
         "parcel-engine"
       ]
     },
@@ -564,7 +564,7 @@
       "id": "parcel-engine-problem-51",
       "section": "project",
       "slug": "parcel-engine",
-      "text": "Legal descriptions are dense, inconsistent, and easy to misread. Mapping workflows often require interpreting bearings, distances, curve calls, and closure behavior manually. This project explores whether a local tool can assist with that process without relying on official production data.",
+      "text": "A legal description is read one course at a time, and a single misread digit can move every point after it. When the shape does not close, someone has to find out why without changing what the record says. The earlier Parcel Engine drew whatever it could: it assumed a north tangent when none was stated, skipped curves it could not resolve, and reported closure even for incomplete traverses. The workbench was rebuilt around the opposite rule: never draw what the description does not support.",
       "tags": [
         "parcel-engine",
         "problem"
@@ -574,7 +574,7 @@
       "id": "parcel-engine-built-52",
       "section": "project",
       "slug": "parcel-engine",
-      "text": "Structured parser for line calls and selected curve calls Bearing and distance parsing for quadrant, compact, and cardinal formats Coordinate geometry builder Closure / misclosure validation",
+      "text": "Source-linked interpretation: every bearing, distance and curve value is tied to its exact span in the text, and every course clause becomes a call. Nothing is skipped. Exact geometry chains: integer arc-second angles and exact unit conversions. Tangency, handedness and missing values are never assumed, and nothing is placed after an unresolved course. Discrepancy investigation: a bounded search over common slips such as a misread degree digit, each candidate rebuilt and validated independently and marked PROPOSED, never applied. Technician review in a local browser workbench, with layers for original, derived, candidate and reference geometry, and exports to SVG, HTML report, CSV, JSON, DXF with true arcs and ArcGIS traverse files.",
       "tags": [
         "parcel-engine",
         "built"
@@ -584,34 +584,45 @@
       "id": "parcel-engine-outcome-53",
       "section": "project",
       "slug": "parcel-engine",
-      "text": "Local research tool for parsing, validating, and exporting metes-and-bounds legal descriptions for mapping workflow testing.",
+      "text": "A local release candidate that passed an independent holdout acceptance suite with synthetic descriptions. Proposed corrections are reported for review and are never applied automatically.",
       "tags": [
         "parcel-engine",
         "outcome"
       ]
     },
     {
-      "id": "parcel-engine-learned-54",
+      "id": "parcel-engine-status-54",
       "section": "project",
       "slug": "parcel-engine",
-      "text": "Legal descriptions are more varied than they appear. Handling the full range of bearing formats and notation styles is the bulk of the parsing problem. Closure validation is the most reliable feedback signal for whether a description was interpreted correctly.",
+      "text": "Works locally today: text, PDF and image input with optional local OCR, source-linked course table, exact line and curve geometry, closure only for complete traverses, discrepancy investigation, derived missing values from stated constraints, technician decisions, and exports. Release candidate for controlled technician evaluation only. Windows, ArcGIS Pro and MicroStation acceptance are pending. Local coordinates only, with no georeferencing. Not supported: spirals, PLSS and lot-and-block descriptions without metes, handwriting, and isolating two simultaneous errors.",
+      "tags": [
+        "parcel-engine",
+        "status",
+        "prototype"
+      ]
+    },
+    {
+      "id": "parcel-engine-learned-55",
+      "section": "project",
+      "slug": "parcel-engine",
+      "text": "A partial result that says where it stopped is worth more than a complete-looking parcel that hides a guess. Closure alone is weak evidence. A candidate is stronger when an independent statement in the description, such as a parallel line, also supports it. Safeguards belong in tests that run against the production kernel, not in documentation.",
       "tags": [
         "parcel-engine",
         "learned"
       ]
     },
     {
-      "id": "parcel-engine-stack-55",
+      "id": "parcel-engine-stack-56",
       "section": "project",
       "slug": "parcel-engine",
-      "text": "Core: Python, COGO parsing, Geometry validation · Export: DXF, GeoJSON · Workflow: Desktop preview, OCR / Tesseract, Source-span review",
+      "text": "Core: Python 3.11+, Exact fractions and arc-seconds, pydantic · Workbench: Standard library local server, Browser UI, no framework, Optional Tesseract OCR · Export: DXF with true arcs, ArcGIS traverse files, SVG, CSV, JSON, HTML report",
       "tags": [
         "parcel-engine",
         "stack"
       ]
     },
     {
-      "id": "about-bio-56",
+      "id": "about-bio-57",
       "section": "about",
       "slug": "about",
       "text": "I'm Christopher. I build practical AI systems and internal tools for support, automation, and GIS/CAD. Most of them start with problems I've dealt with myself. I started in GIS/CAD support and gradually moved deeper into automation and human-supervised AI. I built my own local AI workstation and use Hermes every day to organize projects, investigate problems, and troubleshoot bugs. I still make the final calls. I usually have more ideas than time. I keep improving the systems I already use and start new projects when I see a problem worth solving.",
@@ -622,7 +633,7 @@
       ]
     },
     {
-      "id": "about-facts-57",
+      "id": "about-facts-58",
       "section": "about",
       "slug": "about",
       "text": "Based in Lakewood, CA (Pacific time). Currently building automation and AI tooling. Open to automation, AI support, and GIS/CAD ops work. Background in CAD/GIS, Python, and on-device AI.",
@@ -633,7 +644,7 @@
       ]
     },
     {
-      "id": "skills-languages-58",
+      "id": "skills-languages-59",
       "section": "skills",
       "slug": "skills",
       "text": "languages: Python, JavaScript, SQL, Bash, HTML / CSS",
@@ -643,7 +654,7 @@
       ]
     },
     {
-      "id": "skills-data-infra-59",
+      "id": "skills-data-infra-60",
       "section": "skills",
       "slug": "skills",
       "text": "data & infra: SQLite, Postgres, JSON / JSONL, Git / GitHub, Railway, REST APIs",
@@ -653,7 +664,7 @@
       ]
     },
     {
-      "id": "skills-AI-support-systems-60",
+      "id": "skills-AI-support-systems-61",
       "section": "skills",
       "slug": "skills",
       "text": "AI & support systems: OpenAI API, OpenClaw, KB-grounded drafting, RAG-style retrieval, Prompt guardrails, Canned response workflows",
@@ -663,7 +674,7 @@
       ]
     },
     {
-      "id": "skills-GIS-CAD-61",
+      "id": "skills-GIS-CAD-62",
       "section": "skills",
       "slug": "skills",
       "text": "GIS & CAD: ArcGIS Pro, QGIS, PostGIS, AutoCAD, MicroStation, Civil 3D, Shapefile / GeoPackage",
@@ -673,7 +684,7 @@
       ]
     },
     {
-      "id": "skills-automation-62",
+      "id": "skills-automation-63",
       "section": "skills",
       "slug": "skills",
       "text": "automation: Telegram Bot API, GitHub Actions, cron / scheduled jobs, Python scripts, Excel automation, pandas / openpyxl",
@@ -683,7 +694,7 @@
       ]
     },
     {
-      "id": "skills-ops-testing-63",
+      "id": "skills-ops-testing-64",
       "section": "skills",
       "slug": "skills",
       "text": "ops & testing: Structured logging, CLI tools, curl / API testing, Railway deploy logs, Local test scripts, Lightweight dashboards",
@@ -693,7 +704,7 @@
       ]
     },
     {
-      "id": "contact-email-64",
+      "id": "contact-email-65",
       "section": "contact",
       "slug": "contact",
       "text": "Email is the fastest way to reach Christopher: contact@crvro.com. He usually replies within a day.",
@@ -703,7 +714,7 @@
       ]
     },
     {
-      "id": "contact-github-65",
+      "id": "contact-github-66",
       "section": "contact",
       "slug": "contact",
       "text": "GitHub: github.com/chrisrivero-dev",
@@ -713,7 +724,7 @@
       ]
     },
     {
-      "id": "contact-linkedin-66",
+      "id": "contact-linkedin-67",
       "section": "contact",
       "slug": "contact",
       "text": "LinkedIn: https://www.linkedin.com/in/christopherarivero",

@@ -70,7 +70,7 @@ export const DESTINATIONS = {
   },
   'parcel-engine': {
     key: 'parcel-engine',
-    label: findProject('parcel-engine')?.title || 'Parcel Engine',
+    label: findProject('parcel-engine')?.title || 'Parcel Reconstruction Workbench',
     href: '/projects/parcel-engine',
   },
 };
@@ -237,16 +237,16 @@ const RULES = [
     return null;
   },
 
-  // ── Repetitive mapping / GIS automation — Parcel Engine ─────
+  // ── Legal descriptions and parcel geometry: Parcel Reconstruction Workbench ─────
   (q) => {
     const repetitiveMapping =
       (has(q, 'repetitive') && has(q, 'gis', 'mapping', 'parcel')) ||
-      has(q, 'parcel engine', 'parcel-engine', 'metes and bounds', 'metes-and-bounds', 'cogo');
+      has(q, 'parcel engine', 'parcel-engine', 'parcel reconstruction', 'reconstruction workbench', 'workbench', 'metes and bounds', 'metes-and-bounds', 'cogo', 'misclosure', 'traverse');
     if (repetitiveMapping) {
       return {
         kind: 'single',
-        lines: ['mapping automation match found', 'closest system: PARCEL ENGINE'],
-        results: [{ ...DESTINATIONS['parcel-engine'], cta: 'OPEN PARCEL ENGINE →' }],
+        lines: ['Parcel Reconstruction Workbench rebuilds a legal description course by course, investigates why a boundary does not close, and leaves every proposed correction to a technician.', 'Status: local release candidate. Synthetic examples only.'],
+        results: [{ ...DESTINATIONS['parcel-engine'], cta: 'OPEN PARCEL RECONSTRUCTION →' }],
       };
     }
     return null;
@@ -301,7 +301,7 @@ const RULES = [
     return null;
   },
 
-  // ── GIS / mapping generally — Parcel Engine + GroundRules ───
+  // ── GIS / mapping generally: Parcel Reconstruction Workbench + GroundRules ───
   (q) => {
     if (
       has(

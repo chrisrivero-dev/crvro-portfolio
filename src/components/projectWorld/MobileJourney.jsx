@@ -12,7 +12,8 @@ import DestinationCard from "./DestinationCard.jsx";
 import IslandVignette from "./IslandVignette.jsx";
 import WorldMap from "./WorldMap.jsx";
 import { clamp, F } from "./geometry.js";
-import { STOPS } from "./worldData.jsx";
+import { SIDE_ISLAND, STOPS } from "./worldData.jsx";
+import ParcelPreview from "../ParcelPreview.jsx";
 
 /** Lateral rail positions — the route weaves rather than running dead straight.
  * One explicit value per stop (Daventry One, OpenClaw, Zarvin One, Sidecar,
@@ -176,6 +177,21 @@ export default function MobileJourney({ onOpenOverview, reduced }) {
           );
         })}
       </ol>
+
+      {/* The optional side island, off the sailed route: on a phone it gets its own short stop before the log */}
+      <div className="pwm-closing" id={`pw-stop-${SIDE_ISLAND.id}`}>
+        <div className="pwm-stopnum">SIDE ISLAND · OPTIONAL</div>
+        <article className="pr-card">
+          <h3 className="pr-title">
+            {SIDE_ISLAND.title} <em>{SIDE_ISLAND.em}</em>
+          </h3>
+          <p className="pr-desc">{SIDE_ISLAND.desc}</p>
+          <ParcelPreview compact />
+          <a className="pr-cta-link" href={`/projects/${SIDE_ISLAND.slug}`}>
+            View case study <span className="ar">→</span>
+          </a>
+        </article>
+      </div>
 
       <div className="pwm-closing" id="pw-voyage-log">
         <div className="pwm-stopnum">§ VOYAGE LOG · JOURNEY COMPLETE</div>

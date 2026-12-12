@@ -12,6 +12,8 @@ const realId = corpus.entries[0].id;
 const reply = (o) => async () => JSON.stringify(o);
 
 test('grounded answer is returned and cacheable', async () => {
+  const { gatherEvidence } = await import('./fast-answer.mjs');
+  const realId = gatherEvidence('how does the support tool avoid guessing in the unmatched wording', corpus.entries)[0].id;   // an entry retrieved for this question
   const r = await answerFast('how does the support tool avoid guessing in the unmatched wording', { ...ctx, call: reply({ status: 'answered', answer: 'It says so.', destinations: ['sidecar', 'evil'], evidence_ids: [realId, 'fake'], confidence: 'high' }) });
   assert.equal(r.result.status, 'answered');
   assert.deepEqual(r.result.destinations, ['sidecar']);

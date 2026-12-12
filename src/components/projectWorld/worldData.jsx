@@ -489,19 +489,19 @@ export const LEGS = [
   "M 754 606 C 782 566, 762 488, 712 446",
 ];
 
-/** Parcel Engine — optional side island, off the main route. */
+/** Parcel Reconstruction Workbench: optional side island, off the main route. */
 export const SIDE_ISLAND = {
   id: "parcel-engine",
   path: "M 918 646 L 962 634 L 992 654 L 984 680 L 934 686 Z",
   accent: "var(--pw-parcel)",
-  name: "PARCEL ENGINE",
+  name: "PARCEL RECONSTRUCTION",
   sub: "SIDE ISLAND · OPTIONAL",
   labelX: 954,
   labelY: 706,
   slug: "parcel-engine",
-  title: "Parcel Engine",
-  em: "Optional side quest.",
-  desc: "A local metes-and-bounds parser and parcel geometry validator. Off the main route, but on the same map.",
+  title: "Parcel Reconstruction Workbench",
+  em: "Legal descriptions to reviewed geometry.",
+  desc: "Rebuilds a legal description course by course, investigates why a boundary does not close, and leaves every proposed correction to a technician. Off the main route, but on the same map.",
 };
 
 export const MAP_W = 1040;

@@ -4,7 +4,7 @@
 // Source of truth is the project registry (src/data/projects.js), never a
 // hand-typed list. A case ID is `<collection letter>-<registry n>`:
 //   PROJECTS      -> "C-<n>"   (C-01 Sidecar ... C-08 HeyHab.ai)
-//   GIS_PROJECTS  -> "G-<n>"   (G-01 Parcel Engine)
+//   GIS_PROJECTS  -> "G-<n>"   (G-01 Parcel Reconstruction Workbench)
 // The registry `n` repeats across the two collections (Sidecar and Parcel
 // Engine are both "01"), so the collection letter is part of the ID.
 //
@@ -42,5 +42,5 @@ const bySlug = Object.fromEntries(entries().map(({ p }) => [p.slug, p]));
 export const DISK_PROJECTS = DISK_ORDER.map((slug) => {
   const p = bySlug[slug];
   if (!p) throw new Error(`caseIds: no registry project "${slug}"`);
-  return { slug, label: p.title.toUpperCase(), line: p.titleEm, caseId: CASE_IDS[slug] };
+  return { slug, label: p.diskLabel || p.title.toUpperCase(), line: p.titleEm, caseId: CASE_IDS[slug] };
 });

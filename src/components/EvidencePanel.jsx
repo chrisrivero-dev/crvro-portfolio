@@ -170,33 +170,20 @@ function GroundRulesPanel() {
   );
 }
 
-/* ── Parcel Engine ───────────────────────────────────────── */
+/* ── Parcel Reconstruction Workbench ─────────────────────── */
 function ParcelEnginePanel({ reduced }) {
   return (
     <PanelFrame
-      title="parcel-engine · parse-to-export (representative)"
-      ariaLabel="Parcel Engine representative workflow from legal description to export"
+      title="parcel-reconstruction · synthetic case A"
+      ariaLabel="Parcel Reconstruction Workbench workflow on the synthetic Case A description"
     >
-      <div className="ep-packet-note">REPRESENTATIVE OUTPUT: illustrative parcel, not real APN or legal description</div>
-      <svg
-        className="ep-parcel-diagram"
-        viewBox="0 0 320 170"
-        role="img"
-        aria-label="Simplified five-sided parcel boundary diagram with point-of-beginning marker"
-      >
-        <polygon points="70,132 92,54 178,40 232,86 214,140" className="ep-parcel-poly" />
-        <circle cx="70" cy="132" r="4" className="ep-parcel-pob" />
-        <text x="58" y="146" className="ep-parcel-text">POB</text>
-        {[[92,54],[178,40],[232,86],[214,140]].map(([x,y],i) => (
-          <circle key={i} cx={x} cy={y} r="2.6" className="ep-parcel-vtx" />
-        ))}
-      </svg>
+      <div className="ep-packet-note">SYNTHETIC BENCHMARK FROM THE REPOSITORY: not a real parcel, APN or legal description</div>
       <ol className="ep-flow">
-        <Stage n="01" label="INPUT" detail="Legal-description calls." state="incoming" i={0} reduced={reduced} />
-        <Stage n="02" label="PARSE" detail="Lines, bearings, distances, and curves interpreted." state="processing" i={1} reduced={reduced} />
-        <Stage n="03" label="GEOMETRY" detail="Parcel boundary generated." state="processing" i={2} reduced={reduced} />
-        <Stage n="04" label="CLOSURE" detail="Closure and misclosure calculated for review." tag="REQUIRES VERIFICATION" state="review" i={3} reduced={reduced} />
-        <Stage n="05" label="OUTPUT" detail="DXF, GeoJSON, and a coordinate report exported." state="export" i={4} reduced={reduced} last />
+        <Stage n="01" label="SOURCE" detail="Six courses read; every value linked to its span in the text." state="incoming" i={0} reduced={reduced} />
+        <Stage n="02" label="RECONSTRUCT" detail="Drawn exactly as written. Misclosure 204.46 ft; no closing line is drawn." state="processing" i={1} reduced={reduced} />
+        <Stage n="03" label="INVESTIGATE" detail="Course 5 read as S 89°50′02″ W instead of S 09°50′02″ W closes within 0.087 ft, and the stated parallel line agrees." state="processing" i={2} reduced={reduced} />
+        <Stage n="04" label="REVIEW" detail="Proposed and unverified. Not applied. The technician decides." tag="REQUIRES A PERSON" state="review" i={3} reduced={reduced} />
+        <Stage n="05" label="EXPORT" detail="DXF with true arcs, traverse file, CSV, SVG and report, with original and proposed kept on separate layers." state="export" i={4} reduced={reduced} last />
       </ol>
     </PanelFrame>
   );
@@ -238,9 +225,9 @@ const COPY = {
       'A representative screening packet: the same category structure GroundRules produces for a real address, with source and verification labels so it is clear what is confirmed, what is a signal, and what still needs a human to check.',
   },
   'parcel-engine': {
-    heading: 'From legal description to exportable geometry.',
+    heading: 'From a description that does not close to a decision.',
     body:
-      'A representative walkthrough of the parse → geometry → closure → export pipeline, illustrated with a simplified parcel shape rather than a real legal description or APN.',
+      'The workbench on its own synthetic benchmark: it draws the description as written, investigates the gap, finds a one-digit candidate with independent support, and stops for a technician. Nothing is applied automatically.',
   },
 };
 

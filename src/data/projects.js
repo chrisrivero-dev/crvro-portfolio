@@ -839,83 +839,55 @@ export function getProjectBySlug(slug) {
 }
 
 export const GIS_PROJECTS = [
+  // Parcel Reconstruction Workbench: replaces the earlier Parcel Engine presentation (same slug and URL, same case ID G-01).
+  // Claims are limited to the parcel-reconstruction repository, branch impl/m8-release-candidate at f27bf8d (2026-12-11), and its
+  // docs (m7/README, m8/ACCEPTANCE_RESULTS, m8/KNOWN_LIMITATIONS). Every example is synthetic. Bespoke body: ParcelReconstructionCaseStudy.jsx.
   {
     id: 'parcel-engine',
     slug: 'parcel-engine',
     n: '01',
-    title: 'Parcel Engine',
-    titleEm: 'Local metes-and-bounds parser and parcel geometry validator.',
-    kind: 'Local Tool',
+    title: 'Parcel Reconstruction Workbench',
+    diskLabel: 'PARCEL RECONSTRUCTION',
+    titleEm: 'Legal descriptions to reviewed parcel geometry.',
+    kind: 'Local Tool / GIS',
     year: '2025 to present',
-    desc: 'A local Python tool that parses metes-and-bounds legal descriptions into structured COGO calls, builds preview geometry, checks closure/misclosure, and exports DXF or GeoJSON for mapping workflow testing. No official County data, real APNs, private legal descriptions, Q-drive files, or production records are included.',
-    tags: ['python · cogo · dxf / geojson'],
+    desc: 'A local workbench that reads a metes-and-bounds legal description, links every course to its source text, rebuilds the geometry without guessing, investigates discrepancies, and leaves every proposed correction to a mapping technician.',
+    tags: ['python · exact geometry · local browser workbench'],
     accent: '#4A6B3F',
     shape: 'arc',
-    role: 'Solo build: parser, geometry, export, and QA workflow',
-    status: 'Active Build · local tool',
-    statusBadge: 'Evaluation harness in progress',
-    outcome: 'Local research tool for parsing, validating, and exporting metes-and-bounds legal descriptions for mapping workflow testing.',
-    repo: 'https://github.com/chrisrivero-dev/parcel-engine',
+    role: 'Solo build: interpretation, geometry kernel, validation, investigation, workbench, exports and acceptance tests',
+    status: 'Release candidate for controlled technician evaluation · Windows and ArcGIS Pro acceptance pending',
+    statusBadge: 'Release candidate',
+    outcome: 'A local release candidate that passed an independent holdout acceptance suite with synthetic descriptions. Proposed corrections are reported for review and are never applied automatically.',
+    repo: null,
     demo: null,
     disclaimer:
-      'This is an experimental local mapping support tool. It is not authoritative legal or surveying software. It does not include official County data, real APNs, private legal descriptions, Q-drive files, or production records.',
-    overview: [
-      'Parcel Engine is a local Python tool for testing whether metes-and-bounds legal descriptions can be parsed into structured COGO calls, converted into preview geometry, checked for closure/misclosure, and exported for mapping workflow review.',
-    ],
+      'A mapping support tool, not survey or legal software. Mathematical closure is not proof of legal correctness. All examples on this page are synthetic; no County records, real APNs or private legal descriptions are used, and no agency endorsement is implied.',
     problem: [
-      'Legal descriptions are dense, inconsistent, and easy to misread. Mapping workflows often require interpreting bearings, distances, curve calls, and closure behavior manually. This project explores whether a local tool can assist with that process without relying on official production data.',
+      'A legal description is read one course at a time, and a single misread digit can move every point after it. When the shape does not close, someone has to find out why without changing what the record says.',
+      'The earlier Parcel Engine drew whatever it could: it assumed a north tangent when none was stated, skipped curves it could not resolve, and reported closure even for incomplete traverses. The workbench was rebuilt around the opposite rule: never draw what the description does not support.',
     ],
     built: [
-      'Structured parser for line calls and selected curve calls',
-      'Bearing and distance parsing for quadrant, compact, and cardinal formats',
-      'Coordinate geometry builder',
-      'Closure / misclosure validation',
-      'Desktop preview workflow',
-      'OCR draft review workflow',
-      'DXF and GeoJSON export support',
-      'Source-span / ignored-text review foundations',
-    ],
-    features: [
-      'Metes-and-bounds legal description parser',
-      'Quadrant, compact, and cardinal bearing format support',
-      'COGO coordinate geometry builder',
-      'Closure and misclosure validation',
-      'Desktop preview workflow',
-      'DXF and GeoJSON export',
-    ],
-    stack: [
-      {
-        group: 'Core',
-        items: ['Python', 'COGO parsing', 'Geometry validation'],
-      },
-      {
-        group: 'Export',
-        items: ['DXF', 'GeoJSON'],
-      },
-      {
-        group: 'Workflow',
-        items: ['Desktop preview', 'OCR / Tesseract', 'Source-span review'],
-      },
-    ],
-    screenshots: [
-      {
-        label: 'PARCEL ENGINE DESKTOP PREVIEW',
-        caption:
-          'Desktop preview of Parcel Engine showing legal description input, extracted COGO courses, and parcel geometry validation in a local QA workflow.',
-        image: '/images/parcel-enging.png',
-        ratio: '16 / 9',
-        fit: 'contain',
-        position: 'center center',
-      },
+      'Source-linked interpretation: every bearing, distance and curve value is tied to its exact span in the text, and every course clause becomes a call. Nothing is skipped.',
+      'Exact geometry chains: integer arc-second angles and exact unit conversions. Tangency, handedness and missing values are never assumed, and nothing is placed after an unresolved course.',
+      'Discrepancy investigation: a bounded search over common slips such as a misread degree digit, each candidate rebuilt and validated independently and marked PROPOSED, never applied.',
+      'Technician review in a local browser workbench, with layers for original, derived, candidate and reference geometry, and exports to SVG, HTML report, CSV, JSON, DXF with true arcs and ArcGIS traverse files.',
     ],
     learned: [
-      'Legal descriptions are more varied than they appear. Handling the full range of bearing formats and notation styles is the bulk of the parsing problem.',
-      'Closure validation is the most reliable feedback signal for whether a description was interpreted correctly.',
+      'A partial result that says where it stopped is worth more than a complete-looking parcel that hides a guess.',
+      'Closure alone is weak evidence. A candidate is stronger when an independent statement in the description, such as a parallel line, also supports it.',
+      'Safeguards belong in tests that run against the production kernel, not in documentation.',
     ],
-    next: [
-      'Add support for a wider range of curve call formats.',
-      'Improve source-span review so ignored text is clearly identified.',
-      'Add batch processing for workflow testing across multiple descriptions.',
+    publicStatus: [
+      'Works locally today: text, PDF and image input with optional local OCR, source-linked course table, exact line and curve geometry, closure only for complete traverses, discrepancy investigation, derived missing values from stated constraints, technician decisions, and exports.',
+      'Release candidate for controlled technician evaluation only. Windows, ArcGIS Pro and MicroStation acceptance are pending. Local coordinates only, with no georeferencing.',
+      'Not supported: spirals, PLSS and lot-and-block descriptions without metes, handwriting, and isolating two simultaneous errors.',
+    ],
+    stack: [
+      { group: 'Core', items: ['Python 3.11+', 'Exact fractions and arc-seconds', 'pydantic'] },
+      { group: 'Workbench', items: ['Standard library local server', 'Browser UI, no framework', 'Optional Tesseract OCR'] },
+      { group: 'Export', items: ['DXF with true arcs', 'ArcGIS traverse files', 'SVG, CSV, JSON, HTML report'] },
     ],
   },
+
 ];

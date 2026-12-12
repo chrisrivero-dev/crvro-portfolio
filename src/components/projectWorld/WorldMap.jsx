@@ -199,7 +199,7 @@ export default function WorldMap({
     ? {
         role: "button",
         tabIndex: 0,
-        "aria-label": "Parcel Engine, optional side island. Activate for details.",
+        "aria-label": "Parcel Reconstruction Workbench, optional side island. Activate for details.",
         onClick: onSelectSide,
         onKeyDown: (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -278,12 +278,15 @@ export default function WorldMap({
         />
       ))}
 
-      {/* Parcel Engine — optional, off the sailed route */}
+      {/* Parcel Reconstruction Workbench: optional, off the sailed route */}
       <g className="pw-isle pw-isle--side" style={{ "--isle": SIDE_ISLAND.accent }} {...sideHandlers}>
         <path className="isle-coast" d={SIDE_ISLAND.path} />
         <g className="isle-lms" style={{ opacity: 0.8 }}>
-          <path className="lm-dash" d="M 930 654 L 978 668" />
-          <text className="lm-t" x="954" y="652">N 42° E</text>
+          {/* landmarks: the traverse as written stops short of the point of beginning; the proposed course (dashed) closes it */}
+          <path className="lm-line" d="M 936 676 L 932 652 L 962 646 L 976 662" />
+          <path className="lm-dash" d="M 976 662 L 958 678 L 936 676" />
+          <circle className="lm-fill" cx="936" cy="676" r="2.6" />
+          <text className="lm-t" x="955" y="626">POB · review</text>
         </g>
         <g className="isle-label">
           <text className="isle-name" x={SIDE_ISLAND.labelX} y={SIDE_ISLAND.labelY} style={{ fontSize: 9.5 }}>

@@ -95,9 +95,9 @@ export const HIGHLIGHTS = [
   {
     id: 'parcel-engine',
     topic: 'Legal descriptions to parcel geometry',
-    problem: 'Metes-and-bounds descriptions are dense and easy to misread.',
-    did: 'Built Parcel Engine, a local Python tool that parses descriptions into COGO calls, checks closure and misclosure, previews the geometry and exports DXF or GeoJSON.',
-    result: 'A research tool with an evaluation harness in progress. It uses no County data and is not survey software.',
+    problem: 'Metes-and-bounds descriptions are dense, and one misread digit moves every point after it.',
+    did: 'Built the Parcel Reconstruction Workbench, a local tool that links every course to its source text, rebuilds the geometry without guessing, investigates why a boundary does not close, and leaves proposed corrections to a technician.',
+    result: 'A release candidate for controlled technician evaluation, tested on synthetic descriptions. It uses no County data and is not survey software.',
     proof: 'parcel-engine',
   },
 ];

@@ -103,7 +103,7 @@ const DESTINATIONS = {
   'help-nearby': { label: 'Help Nearby', href: '/projects/help-nearby' },
   groundrules: { label: 'GroundRules', href: '/projects/groundrules' },
   heyhab: { label: 'HeyHab.ai', href: '/projects/heyhab' },
-  'parcel-engine': { label: 'Parcel Engine', href: '/projects/parcel-engine' },
+  'parcel-engine': { label: 'Parcel Reconstruction Workbench', href: '/projects/parcel-engine' },
 };
 
 const corpus = {

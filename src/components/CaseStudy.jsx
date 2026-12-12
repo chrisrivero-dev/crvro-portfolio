@@ -1,10 +1,10 @@
 import React, { useRef, useCallback } from 'react';
 import ProjectMark from './ProjectMark.jsx';
-import ParcelPreview from './ParcelPreview.jsx';
 import EvidencePanel from './EvidencePanel.jsx';
 import HermesIncidentReplay from './HermesIncidentReplay.jsx';
 import ZarvinCaseStudy from './ZarvinCaseStudy.jsx';
 import HeyHabCaseStudy from './HeyHabCaseStudy.jsx';
+import ParcelReconstructionCaseStudy from './ParcelReconstructionCaseStudy.jsx';
 import ProofFirstCaseStudy from './ProofFirstCaseStudy.jsx';
 import { PROJECTS, GIS_PROJECTS } from '../data/projects.js';
 
@@ -203,8 +203,6 @@ function ImageBlock({
             <AuditLogMockup />
             <span className="placeholder-label">{label}</span>
           </>
-        ) : mockup === 'parcel-preview' ? (
-          <ParcelPreview />
         ) : (
           <>
             <span className="placeholder-mark" aria-hidden="true">
@@ -372,6 +370,8 @@ export default function CaseStudy({ project: p }) {
         <ProofFirstCaseStudy />
       ) : p.slug === 'heyhab' ? (
         <HeyHabCaseStudy />
+      ) : p.slug === 'parcel-engine' ? (
+        <ParcelReconstructionCaseStudy />
       ) : (
         <>
 

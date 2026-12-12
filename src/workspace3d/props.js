@@ -227,6 +227,13 @@ export function floppy({ project, color = '#25272b', ink }) {
     x.beginPath(); x.moveTo(400, 372); x.lineTo(450, 270); x.lineTo(500, 372); x.closePath(); x.stroke();
     x.fillStyle = '#c99a4a'; x.fillRect(440, 342, 20, 30);
   }
+  if (project.slug === 'parcel-engine') {     // a traverse that stops short, and the dashed proposed course that closes it
+    const x = lc.getContext('2d');
+    x.lineWidth = 6; x.lineJoin = 'round'; x.strokeStyle = '#3d5a34';
+    x.beginPath(); x.moveTo(392, 376); x.lineTo(384, 300); x.lineTo(470, 286); x.lineTo(496, 334); x.stroke();
+    x.setLineDash([10, 8]); x.strokeStyle = '#c4682e'; x.beginPath(); x.moveTo(496, 334); x.lineTo(470, 378); x.lineTo(392, 376); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#3d5a34'; x.beginPath(); x.arc(392, 376, 7, 0, Math.PI * 2); x.fill();
+  }
   const lt = tex(lc);
   const label = new THREE.Mesh(new THREE.PlaneGeometry(DISK.w * 0.8, DISK.h * 0.52),
     new THREE.MeshStandardMaterial({ map: lt, roughness: 0.85 }));
